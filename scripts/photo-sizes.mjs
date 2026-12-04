@@ -4,8 +4,10 @@
 // No dependencies: reads the WebP, JPEG and PNG headers directly.
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("..", import.meta.url).pathname;
+// fileURLToPath gives a correct path on Windows too (URL.pathname gives "/C:/..." there).
+const root = fileURLToPath(new URL("..", import.meta.url));
 const dir = join(root, "public", "photos");
 const out = join(root, "src", "content", "photo-sizes.json");
 
